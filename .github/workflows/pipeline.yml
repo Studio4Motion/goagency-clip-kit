@@ -1,0 +1,70 @@
+name: pipeline
+
+# Runs the whole kit on a 24-second sample cut from Studio4Motion's own video: setup, transcribe, render with bigger
+# captions, every quality check, review sheet. Any failed check fails the run.
+# On a push to main that touches the kit, tests or this workflow: an Apple Silicon Mac. Run by hand (workflow_dispatch):
+# an Apple Silicon Mac and an Intel Mac. (macOS minutes on a private repo cost money; widen this when the repo is public.)
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "tests/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:   # a newer push replaces a run still going on the same branch
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clips:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'workflow_dispatch' && fromJSON('["macos-latest", "macos-15-intel"]') || fromJSON('["macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      CLIP_KIT_HOME: ${{ github.workspace }}/ci-work/clip-kit
+      KIT: plugins/goagency-clip-kit/scripts/clipkit.py
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: ffmpeg
+        run: brew install ffmpeg
+      - name: rule tests (never stretched, framed fits, fillers between phrases, every word whole, stereo loudness, Mac only)
+        run: python -m unittest discover tests -v
+      - name: setup
+        run: python ${{ env.KIT }} setup --model base
+      - name: every word whole on real speech (the kit's own Whisper hears the Mac's voice, cut clean and cut badly)
+        run: |
+          "$CLIP_KIT_HOME/.venv/bin/python3" -m unittest discover tests -k EveryWordWhole -v
+      - name: brand
+        run: cp tests/fixtures/brand/* "$CLIP_KIT_HOME/brand/"
+      - name: doctor
+        run: python ${{ env.KIT }} doctor --model base
+      - name: ingest
+        run: python ${{ env.KIT }} ingest tests/fixtures/sample.mp4 sample
+      - name: transcribe
+        run: python ${{ env.KIT }} transcribe sample --model base --language en
+      - name: picks
+        run: python tests/ci_picks.py sample
+      - name: render
+        run: python ${{ env.KIT }} render sample --bigger
+      - name: quality checks
+        run: python ${{ env.KIT }} qc sample
+      - name: review sheet
+        if: always()
+        run: python ${{ env.KIT }} sheet sample
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: clips-${{ matrix.os }}
+          path: |
+            ci-work/clip-kit/projects/sample/out
+            ci-work/clip-kit/projects/sample/review
+            ci-work/clip-kit/projects/sample/qc.json
+            ci-work/clip-kit/projects/sample/transcript.txt

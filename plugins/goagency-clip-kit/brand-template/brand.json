@@ -1,0 +1,19 @@
+{
+  "name": "Your Brand",
+  "logo": "logo.png",
+  "logo_key_background": null,
+  "caption_font": "caption-font.ttf",
+  "caption_font_variation": null,
+  "caption_color": "#FFFFFF",
+  "caption_outline": "#111111",
+  "accent": "#FFD400",
+  "background": "#111111",
+  "glass_tint": "#111111",
+  "caption_size": 84,
+  "caption_max_chars": 14,
+  "caption_bottom": 0.84,
+  "framed_center": 0.40,
+  "logo_chip_height": 0.044,
+  "proper_words": ["ChatGPT", "YouTube", "TikTok", "Instagram", "LinkedIn"],
+  "spoken_fixes": {"chat gpt": "ChatGPT"}
+}

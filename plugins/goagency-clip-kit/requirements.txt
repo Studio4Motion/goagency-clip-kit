@@ -1,0 +1,6 @@
+# Installed only into the kit's own environment (clip-kit/.venv), never system-wide. Apple Silicon and Intel Macs.
+numpy>=1.24
+opencv-python-headless>=4.8,<5        # 5.x dropped the face finder the kit uses
+Pillow>=10.0
+faster-whisper>=1.0                   # free, offline transcription with word timings
+rapidocr>=3.8                         # free, offline on-screen text finder (ONNX Runtime)

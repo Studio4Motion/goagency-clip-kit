@@ -1,0 +1,30 @@
+{
+  "name": "GoAgency OS",
+  "logo": "logo.png",
+  "logo_key_background": "#14150E",
+  "caption_font": "caption-font.ttf",
+  "caption_font_variation": "ExtraBold",
+  "caption_color": "#F1F1E3",
+  "caption_outline": "#14150E",
+  "accent": "#B6EF1A",
+  "background": "#14150E",
+  "glass_tint": "#14150E",
+  "caption_size": 84,
+  "caption_max_chars": 14,
+  "caption_bottom": 0.84,
+  "framed_center": 0.4,
+  "logo_chip_height": 0.044,
+  "proper_words": [
+    "ChatGPT",
+    "AI",
+    "Adobe",
+    "GoAgency",
+    "Haberman"
+  ],
+  "spoken_fixes": {
+    "chat gpt": "ChatGPT",
+    "chad gpt": "ChatGPT",
+    "chatgpt": "ChatGPT",
+    "a ion": "AI in"
+  }
+}

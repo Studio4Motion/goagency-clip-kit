@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "goagency-clip-kit",
+  "owner": {
+    "name": "Studio4Motion",
+    "email": "service@studio4motion.com"
+  },
+  "metadata": {
+    "description": "Free, offline short-clip maker for Claude Code on a Mac."
+  },
+  "plugins": [
+    {
+      "name": "goagency-clip-kit",
+      "description": "One long video in, finished vertical clips out in your own brand: head-and-shoulders framing, big captions below the face, your logo, quality checks. Free and offline, no API keys.",
+      "source": "./plugins/goagency-clip-kit",
+      "category": "productivity"
+    }
+  ]
+}

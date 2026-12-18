@@ -1,0 +1,11 @@
+{
+  "name": "goagency-clip-kit",
+  "version": "0.2.1",
+  "description": "One long video in, finished vertical clips out in your own brand. Free, offline, no API keys.",
+  "author": {
+    "name": "Studio4Motion",
+    "email": "service@studio4motion.com"
+  },
+  "license": "MIT",
+  "keywords": ["video", "shorts", "reels", "captions", "clips"]
+}

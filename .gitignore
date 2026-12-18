@@ -1,0 +1,12 @@
+# The kit's working folder (Python environment, models, brand, projects) never goes into the repo.
+clip-kit/
+ci-work/
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.wav
+.DS_Store
+# The one video in the repo: a 24-second test sample cut from Studio4Motion's own footage, used by CI.
+!tests/fixtures/sample.mp4
